@@ -1,0 +1,51 @@
+{
+  "namespace": "com.devara.benchmark.avro",
+  "type": "record",
+  "name": "UserAvro",
+  "fields": [
+    {"name": "id", "type": "int"},
+    {"name": "name", "type": "string"},
+    {"name": "email", "type": "string"},
+    {"name": "isActive", "type": "boolean"},
+    {
+      "name": "address",
+      "type": {
+        "type": "record",
+        "name": "AddressAvro",
+        "fields": [
+          {"name": "street", "type": "string"},
+          {"name": "city", "type": "string"},
+          {"name": "state", "type": "string"},
+          {"name": "zipCode", "type": "string"},
+          {"name": "country", "type": "string"}
+        ]
+      }
+    },
+    {
+      "name": "orders",
+      "type": {
+        "type": "array",
+        "items": {
+          "type": "record",
+          "name": "OrderAvro",
+          "fields": [
+            {"name": "orderId", "type": "string"},
+            {"name": "product", "type": "string"},
+            {"name": "quantity", "type": "int"},
+            {"name": "price", "type": "double"},
+            {"name": "shipped", "type": "boolean"}
+          ]
+        }
+      }
+    },
+    {
+      "name": "tags",
+      "type": {"type": "array", "items": "string"}
+    },
+    {
+      "name": "metadata",
+      "type": {"type": "map", "values": "string"}
+    }
+  ]
+}
+
